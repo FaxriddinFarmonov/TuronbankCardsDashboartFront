@@ -1,0 +1,6 @@
+{
+  "name": "Turonbank Card Monitoring Dashboard",
+  "description": "ABS ma'lumotlari bo'yicha kartalar monitoringining to'liq tahliliy va interaktiv tahlili (Dark & Light rejimlari, filtrlash va skeleton yuklanishi bilan)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
