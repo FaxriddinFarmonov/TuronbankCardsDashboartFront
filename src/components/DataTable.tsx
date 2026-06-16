@@ -198,34 +198,6 @@ export default function DataTable({ performanceData }: DataTableProps) {
               <td class="text-center num-rose-bold" style="color: #dc2626; font-weight: bold; background-color: rgba(220,38,38,0.15);">${b.dormantUsdPercent.toFixed(1)}%</td>
             </tr>
           `).join('')}
-          
-          <tr style="background-color: #12244a; color: #ffffff; font-weight: bold;">
-            <td colspan="2" class="text-center">JAMI</td>
-            <td class="text-center num-blue" style="color: #2563eb; font-weight: bold;">${formatWithCommas(sumTotalCards)}</td>
-            <td class="text-center num-emerald" style="color: #059669;">${formatWithCommas(sumActiveCards)}</td>
-            <td class="text-center num-emerald-bold" style="color: #059669; font-weight: bold; background-color: rgba(5,150,105,0.15);">${overallActivePct.toFixed(1)}%</td>
-            
-            <td class="text-center">${formatWithCommas(sumHumoSoni)}</td>
-            <td class="text-center num-emerald" style="color: #059669;">${formatWithCommas(sumHumoAktiv)}</td>
-            
-            <td class="text-center">${formatWithCommas(sumUzcardSoni)}</td>
-            <td class="text-center num-emerald" style="color: #059669;">${formatWithCommas(sumUzcardAktiv)}</td>
-            
-            <td class="text-center">${formatWithCommas(sumVisaSoni)}</td>
-            <td class="text-center num-emerald" style="color: #059669;">${formatWithCommas(sumVisaAktiv)}</td>
-            
-            <td class="text-center">${formatWithCommas(sumMasterSoni)}</td>
-            <td class="text-center num-emerald" style="color: #059669;">${formatWithCommas(sumMasterAktiv)}</td>
-            
-            <td class="text-right num-purple" style="color: #7c3aed; font-weight: bold;">${formatWithCommas(sumBalanceUzs)}</td>
-            <td class="text-right num-purple-sub" style="color: #6d28d9;">${formatUsd(sumBalanceUsd)}</td>
-            
-            <td class="text-center num-rose" style="color: #dc2626;">${formatWithCommas(sumDormantUzsCount)}</td>
-            <td class="text-center num-rose-bold" style="color: #dc2626; font-weight: bold; background-color: rgba(220,38,38,0.15);">${overallDormantUzsPct.toFixed(1)}%</td>
-            
-            <td class="text-center num-rose" style="color: #dc2626;">${formatWithCommas(sumDormantUsdCount)}</td>
-            <td class="text-center num-rose-bold" style="color: #dc2626; font-weight: bold; background-color: rgba(220,38,38,0.15);">${overallDormantUsdPct.toFixed(1)}%</td>
-          </tr>
         </table>
       </body>
       </html>
@@ -442,85 +414,7 @@ export default function DataTable({ performanceData }: DataTableProps) {
               </tr>
             )}
 
-            {/* TOTALS row */}
-            <tr className="bg-slate-100 dark:bg-[#12244a] text-[10px] font-bold text-slate-800 dark:text-white uppercase border-t border-slate-200 dark:border-[#2d4d8c]">
-              <td className="py-2.5 px-2 text-center border border-slate-200 dark:border-[#1d2f53]" colSpan={2}>
-                JAMI
-              </td>
-              
-              {/* JAMI KARTA Totals */}
-              <td className="py-2.5 px-1 text-center font-mono text-blue-600 dark:text-blue-300 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumTotalCards)}
-              </td>
-              <td className="py-2.5 px-1 text-center font-mono text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumActiveCards)}
-              </td>
-              <td className="py-2.5 px-1 text-center font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-slate-200 dark:border-[#1d2f53]">
-                {overallActivePct.toFixed(1)}%
-              </td>
 
-              {/* Humo Totals */}
-              <td className="py-2.5 px-1 text-center font-mono text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumHumoSoni)}
-              </td>
-              <td className="py-2.5 px-1 text-center font-mono text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumHumoAktiv)}
-              </td>
-
-              {/* Uzcard Totals */}
-              <td className="py-2.5 px-1 text-center font-mono text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumUzcardSoni)}
-              </td>
-              <td className="py-2.5 px-1 text-center font-mono text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumUzcardAktiv)}
-              </td>
-
-              {/* Visa Totals */}
-              <td className="py-2.5 px-1 text-center font-mono text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumVisaSoni)}
-              </td>
-              <td className="py-2.5 px-1 text-center font-mono text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumVisaAktiv)}
-              </td>
-
-              {/* Master Totals */}
-              <td className="py-2.5 px-1 text-center font-mono text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumMasterSoni)}
-              </td>
-              <td className="py-2.5 px-1 text-center font-mono text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumMasterAktiv)}
-              </td>
-
-              {/* Qoldiq Summa Total */}
-              <td className="py-2.5 px-2 text-right font-mono text-purple-600 dark:text-[#c084fc] border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumBalanceUzs)}
-              </td>
-
-              {/* Qoldiq USD Total */}
-              <td className="py-2.5 px-2 text-right font-mono text-[#a855f7] dark:text-[#d8b4fe] border border-slate-200 dark:border-[#1d2f53]">
-                {formatUsd(sumBalanceUsd)}
-              </td>
-
-              {/* Dormant UZS count Total */}
-              <td className="py-2.5 px-1 text-center font-mono text-rose-600 dark:text-rose-400 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumDormantUzsCount)}
-              </td>
-
-              {/* Dormant UZS % Total */}
-              <td className="py-2.5 px-1 text-center font-mono text-rose-600 dark:text-rose-400 bg-rose-500/15 border border-slate-200 dark:border-[#1d2f53]">
-                {overallDormantUzsPct.toFixed(1)}%
-              </td>
-
-              {/* Dormant USD count Total */}
-              <td className="py-2.5 px-1 text-center font-mono text-rose-600 dark:text-rose-400 border border-slate-200 dark:border-[#1d2f53]">
-                {formatWithCommas(sumDormantUsdCount)}
-              </td>
-
-              {/* Dormant USD % Total */}
-              <td className="py-2.5 px-1 text-center font-mono text-rose-600 dark:text-rose-400 bg-rose-500/15 border border-slate-200 dark:border-[#1d2f53]">
-                {overallDormantUsdPct.toFixed(1)}%
-              </td>
-            </tr>
           </tbody>
         </table>
       </div>

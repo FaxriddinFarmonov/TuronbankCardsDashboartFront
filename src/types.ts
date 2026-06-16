@@ -66,6 +66,7 @@ export interface CardTypeShare {
   name: string;
   percentage: number;
   color: string;
+  cardsCount: number;
 }
 
 export interface VirtualVsPhysical {

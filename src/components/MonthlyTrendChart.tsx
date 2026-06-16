@@ -19,7 +19,7 @@ export default function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
   const paddingX = 40;
   const paddingY = 24;
 
-  const maxVal = Math.max(...data.map((d) => d.value), 12000);
+  const maxVal = Math.max(...data.map((d) => d.value), 1);
   const minVal = 0;
   const valRange = maxVal - minVal;
 
@@ -50,7 +50,7 @@ export default function MonthlyTrendChart({ data }: MonthlyTrendChartProps) {
         <span className="text-[10px] font-bold tracking-wider text-slate-500 dark:text-[#8a9dbf] uppercase">
           O'YLIK YANGI KARTALAR DINAMIKASI
         </span>
-        <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">+23.1% may oyida</span>
+        <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-mono font-semibold">{data.length > 0 && data[data.length - 1].value > 0 ? `${formatUz(data[data.length - 1].value)} ta` : ''}</span>
       </div>
 
       <div className="relative flex-1">

@@ -111,20 +111,7 @@ export default function App() {
   // Get dynamic unique branches for selectors from API data, falling back to typical regions if loading
   const branchesList = dashboardData?.branchPerformance && dashboardData.branchPerformance.length > 0
     ? dashboardData.branchPerformance.map((b) => b.name)
-    : [
-        'Toshkent sh.',
-        'Toshkent vil.',
-        'Samarqand',
-        'Andijon',
-        'Farg\'ona',
-        'Buxoro',
-        'Qashqadaryo',
-        'Navoiy',
-        'Jizzax',
-        'Xorazm',
-        'Surxondaryo',
-        'Sirdaryo',
-      ];
+    : [];
 
   return (
     <div id="dashboard-wrapper" className={darkMode ? 'dark bg-[#030b1e] text-white' : 'light bg-[#f4f6fa] text-slate-800'}>
@@ -223,7 +210,7 @@ export default function App() {
                 onReset={handleResetFilters}
                 isLoading={isLoading}
                 branches={branchesList}
-                activePercent={dashboardData?.stats.activeCardsPercent || 68.8}
+                activePercent={dashboardData?.stats.activeCardsPercent || 0}
                 cardStatusStats={dashboardData?.cardStatusStats}
                 residentStats={dashboardData?.residentStats}
                 clientTypeStats={dashboardData?.clientTypeStats}

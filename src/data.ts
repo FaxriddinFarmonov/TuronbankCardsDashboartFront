@@ -87,16 +87,16 @@ export async function getLiveDashboardData(filters?: DashboardFilters): Promise<
 }> {
   const year = filters ? extractYear(filters) : 2026;
   const endpoints = [
-    { key: 'rawDashboard', url: '/api/proxy/dashboard/' },
-    { key: 'rawHeadOfficeActivity', url: '/api/proxy/head-office-activity/' },
-    { key: 'rawCardTypeStats', url: '/api/proxy/card-type-statistics/' },
-    { key: 'rawAnalytics', url: '/api/proxy/analytics/' },
-    { key: 'rawBalanceStats', url: '/api/proxy/balance-statistics/' },
-    { key: 'rawActivityPeriodStats', url: '/api/proxy/activity-period-statistics/' },
-    { key: 'rawCardCategoryStats', url: '/api/proxy/card-category-statistics/' },
-    { key: 'rawExpireCards', url: '/api/proxy/expire-cards/' },
-    { key: 'rawMonthlyIssuedCards', url: `/api/proxy/monthly-issued-cards/?year=${year}` },
-    { key: 'rawBranchDashboard', url: '/api/proxy/branch-dashboard/' }
+    { key: 'rawDashboard', url: '/api/dashboard/' },
+    { key: 'rawHeadOfficeActivity', url: '/api/head-office-activity/' },
+    { key: 'rawCardTypeStats', url: '/api/card-type-statistics/' },
+    { key: 'rawAnalytics', url: '/api/analytics/' },
+    { key: 'rawBalanceStats', url: '/api/balance-statistics/' },
+    { key: 'rawActivityPeriodStats', url: '/api/activity-period-statistics/' },
+    { key: 'rawCardCategoryStats', url: '/api/card-category-statistics/' },
+    { key: 'rawExpireCards', url: '/api/expire-cards/' },
+    { key: 'rawMonthlyIssuedCards', url: `/api/monthly-issued-cards/?year=${year}` },
+    { key: 'rawBranchDashboard', url: '/api/branch-dashboard/' }
   ];
 
   try {
@@ -170,12 +170,12 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
     const bDormantUzsPercent = bTotal > 0 ? (bDormantUzsCount / bTotal) * 100 : 0;
     const bDormantUsdPercent = bTotal > 0 ? (bDormantUsdCount / bTotal) * 100 : 0;
 
-    const vPercent = rawDashboard?.virtual_cards?.percent || 19.83;
+    const vPercent = rawDashboard?.virtual_cards?.percent || 0;
     const bVirtualTotal = Math.round(bTotal * (vPercent / 100));
     const bVirtualActive = Math.round(bActive * (vPercent / 100));
 
     // Expire card calculations
-    const expirePercent = rawExpireCards?.statistics?.[0]?.percent || 0.87;
+    const expirePercent = rawExpireCards?.statistics?.[0]?.percent || 0;
     const bExpireTotal = Math.round(bTotal * (expirePercent / 100));
 
     // Card types breakdown mapping - robust support of API upper-case strings
@@ -361,15 +361,20 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   let usdCardsCount = 0;
 
   if (filteredUzsBalance > 0 && filteredUsdBalance > 0) {
-    const uzsFraction = 562255 / 576006;
-    const usdFraction = 13751 / 576006;
-    uzsCardsCount = Math.round(filteredTotal * uzsFraction);
-    usdCardsCount = Math.round(filteredTotal * usdFraction);
-    if (uzsCardsCount + usdCardsCount !== filteredTotal) {
-      if (uzsCardsCount > usdCardsCount) {
-        uzsCardsCount = filteredTotal - usdCardsCount;
-      } else {
-        usdCardsCount = filteredTotal - uzsCardsCount;
+    const uzsCards = rawDashboard?.uzs?.cards_count || 0;
+    const usdCards = rawDashboard?.usd?.cards_count || 0;
+    const totalCc = uzsCards + usdCards;
+    if (totalCc > 0) {
+      const uzsFraction = uzsCards / totalCc;
+      const usdFraction = usdCards / totalCc;
+      uzsCardsCount = Math.round(filteredTotal * uzsFraction);
+      usdCardsCount = Math.round(filteredTotal * usdFraction);
+      if (uzsCardsCount + usdCardsCount !== filteredTotal) {
+        if (uzsCardsCount > usdCardsCount) {
+          uzsCardsCount = filteredTotal - usdCardsCount;
+        } else {
+          usdCardsCount = filteredTotal - uzsCardsCount;
+        }
       }
     }
   } else if (filteredUzsBalance > 0) {
@@ -384,33 +389,50 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   }
 
   // 1. Stats card mapping
+  // Use authoritative total from dashboard API if available, fallback to branch sum
+  const apiTotalCards = rawDashboard?.total_cards || filteredTotal;
   const stats: StatsData = {
-    totalCards: filteredTotal,
+    totalCards: apiTotalCards,
     totalCardsPercent: 100,
     activeCards: filteredActive,
-    activeCardsPercent: filteredTotal > 0 ? Number(((filteredActive / filteredTotal) * 100).toFixed(1)) : 0,
-    inactiveCards: filteredTotal - filteredActive,
-    inactiveCardsPercent: filteredTotal > 0 ? Number((((filteredTotal - filteredActive) / filteredTotal) * 100).toFixed(1)) : 0,
-    virtualCards: Math.min(filteredTotal, filteredVirtual),
-    virtualCardsPercent: filteredTotal > 0 ? Number(((filteredVirtual / filteredTotal) * 100).toFixed(1)) : 0,
+    activeCardsPercent: apiTotalCards > 0 ? Number(((filteredActive / apiTotalCards) * 100).toFixed(1)) : 0,
+    inactiveCards: apiTotalCards - filteredActive,
+    inactiveCardsPercent: apiTotalCards > 0 ? Number((((apiTotalCards - filteredActive) / apiTotalCards) * 100).toFixed(1)) : 0,
+    virtualCards: Math.min(apiTotalCards, filteredVirtual),
+    virtualCardsPercent: apiTotalCards > 0 ? Number(((filteredVirtual / apiTotalCards) * 100).toFixed(1)) : 0,
     balanceUzs: Math.round(filteredUzsBalance),
     balanceUsd: Math.round(filteredUsdBalance),
     avgBalanceUzs: uzsCardsCount > 0 ? Math.round(filteredUzsBalance / uzsCardsCount) : 0,
     avgBalanceUsd: usdCardsCount > 0 ? Number((filteredUsdBalance / usdCardsCount).toFixed(1)) : 0,
   };
 
-  // 2. Card type shares mapping
+  // 2. Card type shares mapping (support multiple API response formats)
   const defaultColors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#06b6d4'];
-  const cardTypeShares: CardTypeShare[] = (rawCardTypeStats?.card_types || []).map((ct: any, idx: number) => ({
-    name: ct.card_type,
-    percentage: ct.percentage,
-    color: defaultColors[idx % defaultColors.length]
+  let cardTypeEntries: any[] = [];
+  if (rawCardTypeStats) {
+    if (Array.isArray(rawCardTypeStats.card_types)) {
+      cardTypeEntries = rawCardTypeStats.card_types;
+    } else if (Array.isArray(rawCardTypeStats)) {
+      cardTypeEntries = rawCardTypeStats;
+    } else if (Array.isArray(rawCardTypeStats.statistics)) {
+      cardTypeEntries = rawCardTypeStats.statistics;
+    } else if (typeof rawCardTypeStats === 'object') {
+      cardTypeEntries = Object.entries(rawCardTypeStats)
+        .filter(([_, v]) => typeof v === 'number')
+        .map(([k, v]) => ({ card_type: k, percentage: v }));
+    }
+  }
+  const cardTypeShares: CardTypeShare[] = cardTypeEntries.map((ct: any, idx: number) => ({
+    name: ct.card_type || ct.name || ct.type || 'Noma\'lum',
+    percentage: ct.percentage || ct.percent || ct.value || 0,
+    color: defaultColors[idx % defaultColors.length],
+    cardsCount: ct.cards_count || ct.card_count || ct.count || 0
   }));
 
   // 3. Virtual Vs Physical mapping
   // Since categories are total physical and total virtual, we adjust active/inactive dynamically based on stats ratio
-  let physicalCount = 461803;
-  let virtualCount = 114203;
+  let physicalCount = 0;
+  let virtualCount = 0;
   if (rawCardCategoryStats?.statistics) {
     for (const statItem of rawCardCategoryStats.statistics) {
       if (statItem.category.toLowerCase().includes('физ') || statItem.category.toLowerCase().includes('fiz')) {
@@ -421,8 +443,8 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
     }
   }
 
-  const fRate = stats.totalCards > 0 ? (stats.activeCards / stats.totalCards) : 0.3279;
-  const scaledPhysicalFactor = stats.totalCards / 576006;
+  const fRate = stats.totalCards > 0 ? (stats.activeCards / stats.totalCards) : 0;
+  const scaledPhysicalFactor = stats.totalCards > 0 ? 1 : 0;
   const virtualVsPhysical: VirtualVsPhysical[] = [
     {
       type: 'FIZIK',
@@ -470,11 +492,11 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   }
   if (monthlyTrends.length === 0) {
     monthlyTrends = [
-      { month: 'Yan', value: 8898 },
-      { month: 'Fev', value: 7992 },
-      { month: 'Mar', value: 8638 },
-      { month: 'Apr', value: 13534 },
-      { month: 'May', value: 2055 },
+      { month: 'Yan', value: 0 },
+      { month: 'Fev', value: 0 },
+      { month: 'Mar', value: 0 },
+      { month: 'Apr', value: 0 },
+      { month: 'May', value: 0 },
       { month: 'Iyn', value: 0 },
       { month: 'Iyl', value: 0 },
       { month: 'Avg', value: 0 },
@@ -529,10 +551,7 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   });
 
   // 8. Currency Shares
-  let currencyShares: CurrencyShare[] = [
-    { currency: 'UZS', percentage: 97.6, color: '#3b82f6' },
-    { currency: 'USD', percentage: 2.4, color: '#06b6d4' }
-  ];
+  let currencyShares: CurrencyShare[] = [];
   if (rawDashboard?.uzs && rawDashboard?.usd) {
     const totalUzsCount = rawDashboard.uzs.cards_count || 0;
     const totalUsdCount = rawDashboard.usd.cards_count || 0;
@@ -584,11 +603,7 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   }));
 
   if (headOfficeActivity.length === 0) {
-    headOfficeActivity = [
-      { name: "Toshkent shahar", activeCards: 219945, totalCards: 272324, percentage: 38.2 },
-      { name: "Boshqalar", activeCards: 24345, totalCards: 59215, percentage: 4.2 },
-      { name: "Namangan", activeCards: 19233, totalCards: 25896, percentage: 3.3 },
-    ];
+    headOfficeActivity = [{ name: "Ma'lumot yo'q", activeCards: 0, totalCards: 0, percentage: 0 }];
   }
 
   // Filter if branch filter is applied
@@ -618,12 +633,7 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
 
   if (cardCategoryStats.length === 0) {
     cardCategoryStats.push(
-      { category: "Физ-карта", cardsCount: 310026, percentage: 53.82, color: "#3b82f6" },
-      { category: "Виртуальная", cardsCount: 114203, percentage: 19.83, color: "#10b981" },
-      { category: "Зарплатная", cardsCount: 145755, percentage: 25.3, color: "#f59e0b" },
-      { category: "Юр. лицо", cardsCount: 4294, percentage: 0.75, color: "#06b6d4" },
-      { category: "Пенсионная", cardsCount: 1310, percentage: 0.23, color: "#ef4444" },
-      { category: "ИП", cardsCount: 418, percentage: 0.07, color: "#8b5cf6" }
+      { category: "Ma'lumot yo'q", cardsCount: 0, percentage: 0, color: "#64748b" }
     );
   }
 
@@ -655,9 +665,7 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   if (rawExpireList.length === 0) {
     expirePeriodStats.length = 0;
     expirePeriodStats.push(
-      { period: "30 kun ichida", count: 5018, percent: 0.87, color: "#3b82f6" },
-      { period: "30-60 kun", count: 5133, percent: 0.89, color: "#3b82f6" },
-      { period: "60-90 kun", count: 6415, percent: 1.11, color: "#3b82f6" }
+      { period: "Ma'lumot yo'q", count: 0, percent: 0, color: "#64748b" }
     );
   }
 
@@ -685,10 +693,7 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
 
   if (cardStatusStats.length === 0) {
     cardStatusStats.push(
-      { status: "Aktivlashtirilgan", count: 397438, percentage: 69.0, color: "#10b981" },
-      { status: "Karta chiqarilgan", count: 149805, percentage: 26.01, color: "#f59e0b" },
-      { status: "Bloklangan", count: 27438, percentage: 4.76, color: "#ef4444" },
-      { status: "Faollashtirish kutilmoqda", count: 1325, percentage: 0.23, color: "#06b6d4" }
+      { status: "Ma'lumot yo'q", count: 0, percentage: 0, color: "#64748b" }
     );
   }
 
@@ -704,8 +709,7 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
 
   if (residentStats.length === 0) {
     residentStats.push(
-      { status: "Rezident", count: 574964, percentage: 99.82, color: "#3b82f6" },
-      { status: "Norezident", count: 1042, percentage: 0.18, color: "#06b6d4" }
+      { status: "Ma'lumot yo'q", count: 0, percentage: 0, color: "#64748b" }
     );
   }
 
@@ -732,9 +736,7 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
 
   if (clientTypeStats.length === 0) {
     clientTypeStats.push(
-      { type: "Jismoniy shaxs", count: 571294, percentage: 99.18, color: "#3b82f6" },
-      { type: "Yakka tartibdagi tadbirkor (YTT)", count: 4294, percentage: 0.75, color: "#f59e0b" },
-      { type: "Yuridik shaxs", count: 418, percentage: 0.07, color: "#06b6d4" }
+      { type: "Ma'lumot yo'q", count: 0, percentage: 0, color: "#64748b" }
     );
   }
 

@@ -15,8 +15,8 @@ export default function VirtualPhysicalChart({ data }: VirtualPhysicalChartProps
   const [hoveredColumn, setHoveredColumn] = useState<string | null>(null);
 
   // Split calculations
-  const phys = data.find((d) => d.type === 'FIZIK') || { active: 300000, inactive: 150000 };
-  const virt = data.find((d) => d.type === 'VIRTUAL') || { active: 94000, inactive: 47000 };
+  const phys = data.find((d) => d.type === 'FIZIK') || { active: 0, inactive: 0 };
+  const virt = data.find((d) => d.type === 'VIRTUAL') || { active: 0, inactive: 0 };
 
   const physTotal = phys.active + phys.inactive;
   const virtTotal = virt.active + virt.inactive;

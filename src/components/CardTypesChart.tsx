@@ -71,7 +71,7 @@ export default function CardTypesChart({ shares, totalCards }: CardTypesChartPro
                   {activeShares[hoveredIdx].percentage}%
                 </span>
                 <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-medium font-mono mt-1">
-                  {formatUz(Math.round(totalCards * (activeShares[hoveredIdx].percentage / 100)))} ta
+                  {formatUz(activeShares[hoveredIdx].cardsCount)} ta
                 </span>
               </>
             ) : (

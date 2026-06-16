@@ -26,7 +26,7 @@ export default function ChartsGrid({ data }: ChartsGridProps) {
     : [];
 
   // Maximum value for active count normalization
-  const maxActiveCount = sortedActiveBranches[0]?.activeCards || 100000;
+  const maxActiveCount = sortedActiveBranches[0]?.activeCards || 1;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3.5">
