@@ -44,10 +44,10 @@ export default function SidebarFilters({
       {/* Header title */}
       <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#1b315c] pb-3">
         <span className="text-[13px] tracking-wider uppercase font-extrabold text-slate-700 dark:text-[#b4c6e7]">
-          FILTRAR
+          FILTERLAR
         </span>
-        <span className="text-[9px] text-slate-400 font-semibold bg-slate-400/10 px-2 py-0.5 rounded-full">
-          API
+        <span className="text-[9px] text-[#22c55e] font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full">
+          Aktiv
         </span>
       </div>
 
@@ -55,15 +55,13 @@ export default function SidebarFilters({
           and 2 columns on tablet/medium viewports */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
         {/* 1. Sana oralig'i */}
-
-
+        
         {/* 2. Filial */}
         <div className="flex flex-col gap-1.5 w-full">
           <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Filial</label>
           <div className="relative">
             <select
-              disabled
-              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-500 dark:text-slate-500 rounded-lg px-3 py-2 text-[11px] outline-none cursor-not-allowed opacity-60"
+              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-800 dark:text-white rounded-lg px-3 py-2 text-[11px] outline-none focus:border-cyan-500 dark:focus:border-[#2b5ba3] transition cursor-pointer"
               value={filters.branch}
               onChange={(e) => onChange({ branch: e.target.value })}
             >
@@ -74,7 +72,7 @@ export default function SidebarFilters({
                 </option>
               ))}
             </select>
-            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
         </div>
 
@@ -83,8 +81,7 @@ export default function SidebarFilters({
           <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Ota filial</label>
           <div className="relative">
             <select
-              disabled
-              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-500 dark:text-slate-500 rounded-lg px-3 py-2 text-[11px] outline-none cursor-not-allowed opacity-60"
+              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-800 dark:text-white rounded-lg px-3 py-2 text-[11px] outline-none focus:border-cyan-500 dark:focus:border-[#2b5ba3] transition cursor-pointer"
               value={filters.parentBranch}
               onChange={(e) => onChange({ parentBranch: e.target.value })}
             >
@@ -93,7 +90,7 @@ export default function SidebarFilters({
               <option value="Amaliyot Boshqarmasi">Amaliyot Boshqarmasi</option>
               <option value="Toshkent mintaqaviy filiali">Toshkent mintaqaviy filiali</option>
             </select>
-            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
         </div>
 
@@ -102,8 +99,7 @@ export default function SidebarFilters({
           <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Karta turi</label>
           <div className="relative">
             <select
-              disabled
-              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-500 dark:text-slate-500 rounded-lg px-3 py-2 text-[11px] outline-none cursor-not-allowed opacity-60"
+              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-800 dark:text-white rounded-lg px-3 py-2 text-[11px] outline-none focus:border-cyan-500 dark:focus:border-[#2b5ba3] transition cursor-pointer"
               value={filters.cardType}
               onChange={(e) => onChange({ cardType: e.target.value })}
             >
@@ -114,7 +110,7 @@ export default function SidebarFilters({
               <option value="MASTER">MASTER</option>
               <option value="VIRTUAL">VIRTUAL</option>
             </select>
-            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
         </div>
 
@@ -123,8 +119,7 @@ export default function SidebarFilters({
           <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Mijoz turi</label>
           <div className="relative">
             <select
-              disabled
-              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-500 dark:text-slate-500 rounded-lg px-3 py-2 text-[11px] outline-none cursor-not-allowed opacity-60"
+              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-800 dark:text-white rounded-lg px-3 py-2 text-[11px] outline-none focus:border-cyan-500 dark:focus:border-[#2b5ba3] transition cursor-pointer"
               value={filters.clientType}
               onChange={(e) => onChange({ clientType: e.target.value })}
             >
@@ -133,7 +128,7 @@ export default function SidebarFilters({
               <option value="Yuridik shaxs">Yuridik shaxs</option>
               <option value="Tadbirkor">Tadbirkor</option>
             </select>
-            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
         </div>
 
@@ -142,8 +137,7 @@ export default function SidebarFilters({
           <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Rezidentlik</label>
           <div className="relative">
             <select
-              disabled
-              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-500 dark:text-slate-500 rounded-lg px-3 py-2 text-[11px] outline-none cursor-not-allowed opacity-60"
+              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-800 dark:text-white rounded-lg px-3 py-2 text-[11px] outline-none focus:border-cyan-500 dark:focus:border-[#2b5ba3] transition cursor-pointer"
               value={filters.residency}
               onChange={(e) => onChange({ residency: e.target.value })}
             >
@@ -151,7 +145,7 @@ export default function SidebarFilters({
               <option value="Rezident">Rezident</option>
               <option value="Norezident">Norezident</option>
             </select>
-            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
         </div>
 
@@ -160,8 +154,7 @@ export default function SidebarFilters({
           <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Valyuta</label>
           <div className="relative">
             <select
-              disabled
-              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-500 dark:text-slate-500 rounded-lg px-3 py-2 text-[11px] outline-none cursor-not-allowed opacity-60"
+              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-800 dark:text-white rounded-lg px-3 py-2 text-[11px] outline-none focus:border-cyan-500 dark:focus:border-[#2b5ba3] transition cursor-pointer"
               value={filters.currency}
               onChange={(e) => onChange({ currency: e.target.value })}
             >
@@ -169,7 +162,7 @@ export default function SidebarFilters({
               <option value="UZS">UZS</option>
               <option value="USD">USD</option>
             </select>
-            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
         </div>
 
@@ -178,8 +171,7 @@ export default function SidebarFilters({
           <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Karta holati</label>
           <div className="relative">
             <select
-              disabled
-              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-500 dark:text-slate-500 rounded-lg px-3 py-2 text-[11px] outline-none cursor-not-allowed opacity-60"
+              className="w-full appearance-none bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] text-slate-800 dark:text-white rounded-lg px-3 py-2 text-[11px] outline-none focus:border-cyan-500 dark:focus:border-[#2b5ba3] transition cursor-pointer"
               value={filters.cardStatus}
               onChange={(e) => onChange({ cardStatus: e.target.value })}
             >
@@ -188,7 +180,7 @@ export default function SidebarFilters({
               <option value="Noaktiv">Noaktiv</option>
               <option value="Dormant">Dormant</option>
             </select>
-            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-3 top-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
         </div>
 
@@ -196,12 +188,12 @@ export default function SidebarFilters({
         <div className="w-full sm:col-span-2 lg:col-span-1 pt-1">
           <button
             type="button"
-            disabled={true}
+            disabled={isLoading}
             onClick={handleResetClick}
-            className="w-full bg-slate-400 cursor-not-allowed opacity-50 text-white rounded-lg py-2.5 text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition duration-200"
+            className="w-full bg-[#00c56a] hover:bg-[#00ae5c] active:bg-[#009850] disabled:opacity-50 text-white rounded-lg py-2.5 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-sm transition duration-200"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
-            <span>Filtrlash o'chirilgan</span>
+            <RefreshCw className={`w-3.5 h-3.5 ${rotated ? 'animate-spin' : ''}`} />
+            <span>Filtrlarni tozalash</span>
           </button>
         </div>
       </div>
