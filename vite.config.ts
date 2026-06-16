@@ -14,7 +14,7 @@ export default defineConfig(() => {
     server: {
       host: '0.0.0.0',
       allowedHosts: [
-        '8ef6-195-158-8-218.ngrok-free.app',
+        'atm-info.turonbank.uz',
       ],
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.

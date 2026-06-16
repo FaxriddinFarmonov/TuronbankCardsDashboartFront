@@ -169,7 +169,7 @@ async function startServer() {
   app.get('/api/proxy/*', async (req, res) => {
     const endpointPath = req.params[0] || '';
     const queryParams = new URLSearchParams(req.query as any).toString();
-    const targetUrl = `https://flashily-coastal-feel.ngrok-free.dev/api/${endpointPath}${queryParams ? '?' + queryParams : ''}`;
+    const targetUrl = `https://atm-info.turonbank.uz/api/${endpointPath}${queryParams ? '?' + queryParams : ''}`;
     
     // Normalize endpoint key to look up in the MOCKS dictionary
     const normalizedKey = endpointPath.endsWith('/') ? endpointPath : `${endpointPath}/`;
