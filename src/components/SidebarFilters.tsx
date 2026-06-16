@@ -55,23 +55,7 @@ export default function SidebarFilters({
           and 2 columns on tablet/medium viewports */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
         {/* 1. Sana oralig'i */}
-        <div className="flex flex-col gap-1.5 w-full">
-          <label className="text-[11px] text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wide">Sana oralig'i</label>
-          <div className="relative flex items-center bg-slate-50 dark:bg-[#13264c] border border-slate-200 dark:border-[#233d73] rounded-lg px-3 py-2 text-xs">
-            <Calendar className="w-4 h-4 text-emerald-500 dark:text-emerald-400 mr-2 shrink-0" />
-            <input
-              type="text"
-              className="bg-transparent text-slate-800 dark:text-white outline-none w-full text-[11px] font-sans"
-              value={`${filters.startDate} - ${filters.endDate}`}
-              onChange={(e) => {
-                const parts = e.target.value.split('-');
-                if (parts.length === 2) {
-                  onChange({ startDate: parts[0].trim(), endDate: parts[1].trim() });
-                }
-              }}
-            />
-          </div>
-        </div>
+
 
         {/* 2. Filial */}
         <div className="flex flex-col gap-1.5 w-full">

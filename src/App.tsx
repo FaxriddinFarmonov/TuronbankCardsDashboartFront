@@ -18,7 +18,7 @@ import {
   SidebarSkeleton,
   TableSkeleton,
 } from './components/SkeletonLoader';
-import { Landmark, Calendar, Moon, Sun, RefreshCw, Layers } from 'lucide-react';
+import { Landmark, Calendar, Moon, Sun, RefreshCw, Layers, AlertTriangle, X } from 'lucide-react';
 
 const INITIAL_FILTERS: DashboardFilters = {
   startDate: '01.05.2026',
@@ -42,6 +42,7 @@ export default function App() {
     return savedTheme !== 'light';
   });
   const [currentDateString, setCurrentDateString] = useState('');
+  const [errorInfo, setErrorInfo] = useState<{ message: string } | null>(null);
 
   // Synchronize dark/light classes on documentElement and persist choice
   useEffect(() => {
@@ -75,10 +76,13 @@ export default function App() {
   // Load dataset dynamically
   const loadData = async (currentFilters: DashboardFilters, delay: number = 750) => {
     setIsLoading(true);
+    setErrorInfo(null);
     try {
       const data = await fetchDashboardData(currentFilters, delay);
       setDashboardData(data);
     } catch (err) {
+      const message = err instanceof Error ? err.message : 'Ma\'lumot yuklanmadi';
+      setErrorInfo({ message });
       console.error('Xatolik ma\'lumot yuklashda:', err);
     } finally {
       setIsLoading(false);
@@ -180,12 +184,37 @@ export default function App() {
           </div>
         </header>
 
+        {/* Error Banner */}
+        {errorInfo && !dashboardData && (
+          <div className="px-5 pt-2">
+            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800/40 rounded-xl p-4 flex items-center gap-3 shadow-sm">
+              <div className="p-2 bg-red-100 dark:bg-red-800/30 rounded-lg">
+                <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-red-800 dark:text-red-300">
+                  Ma'lumot yuklanmadi
+                </p>
+                <p className="text-xs text-red-600 dark:text-red-400 mt-0.5">
+                  {errorInfo.message}
+                </p>
+              </div>
+              <button
+                onClick={() => setErrorInfo(null)}
+                className="p-1.5 hover:bg-red-100 dark:hover:bg-red-800/40 rounded-lg transition cursor-pointer text-red-500"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Outer Dashboard Area */}
         <main className="flex-1 p-5 flex flex-col lg:flex-row gap-4">
           
           {/* Left Sidebar area */}
           <div className="shrink-0 w-full lg:w-[280px]">
-            {isLoading && !dashboardData ? (
+            {isLoading || !dashboardData ? (
               <SidebarSkeleton />
             ) : (
               <SidebarFilters

@@ -54,210 +54,7 @@ export function matchBranchName(filterName: string, apiName: string): boolean {
   return false;
 }
 
-// Baseline data matching the image exactly (used as high-fidelity fallback in case the API is offline)
-export const FALLBACK_BRANCH_PERFORMANCE: BranchRecord[] = [
-  {
-    id: 1,
-    name: "Toshkent shahar",
-    totalCards: 192130,
-    activeCards: 28820,
-    activePercent: 15.0,
-    balanceUzs: 70477156760,
-    avgBalanceUzs: 366820,
-    balanceUsd: 878347,
-    avgBalanceUsd: 4.57,
-    virtualTotal: 38100,
-    virtualActive: 5715,
-    dormantTotal: 163310,
-    dormantPercent: 85.0,
-    dormantUzsCount: 157717,
-    dormantUzsPercent: 82.1,
-    dormantUsdCount: 5593,
-    dormantUsdPercent: 2.9,
-    expireTotal: 1671,
-    expirePercent: 0.87,
-    humoSoni: 128388,
-    humoAktiv: 19258,
-    uzcardSoni: 53928,
-    uzcardAktiv: 8089,
-    visaSoni: 4513,
-    visaAktiv: 677,
-    masterSoni: 2310,
-    masterAktiv: 346,
-  },
-  {
-    id: 2,
-    name: "Mirzo Ulugbek",
-    totalCards: 33402,
-    activeCards: 14332,
-    activePercent: 42.9,
-    balanceUzs: 18027007669,
-    avgBalanceUzs: 539698,
-    balanceUsd: 76964,
-    avgBalanceUsd: 2.3,
-    virtualTotal: 6623,
-    virtualActive: 2842,
-    dormantTotal: 19070,
-    dormantPercent: 57.1,
-    dormantUzsCount: 18324,
-    dormantUzsPercent: 54.9,
-    dormantUsdCount: 746,
-    dormantUsdPercent: 2.2,
-    expireTotal: 290,
-    expirePercent: 0.87,
-    humoSoni: 12785,
-    humoAktiv: 5485,
-    uzcardSoni: 18335,
-    uzcardAktiv: 7866,
-    visaSoni: 670,
-    visaAktiv: 287,
-    masterSoni: 136,
-    masterAktiv: 58,
-  },
-  {
-    id: 3,
-    name: "Namangan",
-    totalCards: 27585,
-    activeCards: 12967,
-    activePercent: 47.0,
-    balanceUzs: 13656445869,
-    avgBalanceUzs: 495067,
-    balanceUsd: 31215,
-    avgBalanceUsd: 1.13,
-    virtualTotal: 5470,
-    virtualActive: 2571,
-    dormantTotal: 14618,
-    dormantPercent: 53.0,
-    dormantUzsCount: 14000,
-    dormantUzsPercent: 50.8,
-    dormantUsdCount: 618,
-    dormantUsdPercent: 2.2,
-    expireTotal: 240,
-    expirePercent: 0.87,
-    humoSoni: 14471,
-    humoAktiv: 6811,
-    uzcardSoni: 10209,
-    uzcardAktiv: 4805,
-    visaSoni: 177,
-    visaAktiv: 83,
-    masterSoni: 36,
-    masterAktiv: 17,
-  }
-];
 
-export const FALLBACK_DATA: DashboardData = {
-  stats: {
-    totalCards: 576006,
-    totalCardsPercent: 100,
-    activeCards: 188867,
-    activeCardsPercent: 32.8,
-    inactiveCards: 387139,
-    inactiveCardsPercent: 67.2,
-    virtualCards: 114203,
-    virtualCardsPercent: 19.8,
-    balanceUzs: 232117037835,
-    balanceUsd: 1425979,
-    avgBalanceUzs: 412832,
-    avgBalanceUsd: 103.7,
-  },
-  branchPerformance: FALLBACK_BRANCH_PERFORMANCE,
-  cardTypeShares: [
-    { name: 'HUMO', percentage: 56.37, color: '#3b82f6' },
-    { name: 'UZCARD', percentage: 41.19, color: '#10b981' },
-    { name: 'VISA', percentage: 1.78, color: '#f59e0b' },
-    { name: 'MASTER CARD', percentage: 0.66, color: '#8b5cf6' }
-  ],
-  virtualVsPhysical: [
-    { type: 'FIZIK', active: 101185, inactive: 208841 },
-    { type: 'VIRTUAL', active: 37286, inactive: 76917 }
-  ],
-  monthlyTrends: [
-    { month: 'Yan', value: 8898 },
-    { month: 'Fev', value: 7992 },
-    { month: 'Mar', value: 8638 },
-    { month: 'Apr', value: 13534 },
-    { month: 'May', value: 2055 },
-    { month: 'Iyn', value: 0 },
-    { month: 'Iyl', value: 0 },
-    { month: 'Avg', value: 0 },
-    { month: 'Sen', value: 0 },
-    { month: 'Okt', value: 0 },
-    { month: 'Noy', value: 0 },
-    { month: 'Dek', value: 0 }
-  ],
-  clientSegments: [
-    { name: 'Jismoniy shaxs', percentage: 99.18, count: 571294, color: '#3b82f6' },
-    { name: 'Tadbirkor', percentage: 0.75, count: 4294, color: '#f59e0b' },
-    { name: 'Yuridik shaxs', percentage: 0.07, count: 418, color: '#06b6d4' }
-  ],
-  balanceCategories: [
-    { range: '100 mln dan yuqori', percentage: 0.03, color: '#10b981', cardsCount: 164 },
-    { range: '10 mln - 100 mln', percentage: 0.65, color: '#3b82f6', cardsCount: 3658 },
-    { range: '1 mln - 10 mln', percentage: 4.81, color: '#06b6d4', cardsCount: 27047 },
-    { range: '100 ming - 1 mln', percentage: 7.11, color: '#eab308', cardsCount: 39975 },
-    { range: '0 - 100 ming', percentage: 87.4, color: '#64748b', cardsCount: 491371 }
-  ],
-  activityPeriods: [
-    { period: '0 - 30 kun', percentage: 32.8, color: '#10b981', cardsCount: 188930 },
-    { period: '30 - 90 kun', percentage: 15.2, color: '#eab308', cardsCount: 87552 },
-    { period: '90 - 180 kun', percentage: 22.0, color: '#f97316', cardsCount: 126721 },
-    { period: '180 kundan ortiq', percentage: 30.0, color: '#ef4444', cardsCount: 172803 }
-  ],
-  currencyShares: [
-    { currency: 'UZS', percentage: 97.6, color: '#3b82f6' },
-    { currency: 'USD', percentage: 2.4, color: '#06b6d4' }
-  ],
-  topBalanceBranches: [
-    { name: "Toshkent shahar", balance: 70477156760, color: '#3b82f6' },
-    { name: "Mirzo Ulugbek", balance: 18027007669, color: '#10b981' },
-    { name: "Namangan", balance: 13656445869, color: '#f59e0b' }
-  ],
-  headOfficeActivity: [
-    { name: "Toshkent shahar", activeCards: 219945, totalCards: 272324, percentage: 38.2 },
-    { name: "Boshqalar", activeCards: 24345, totalCards: 59215, percentage: 4.2 },
-    { name: "Namangan", activeCards: 19233, totalCards: 25896, percentage: 3.3 },
-    { name: "Buxoro", activeCards: 15026, totalCards: 22674, percentage: 2.6 },
-    { name: "Xorazm", activeCards: 14560, totalCards: 18360, percentage: 2.5 },
-    { name: "Qoraqalpog'iston", activeCards: 14327, totalCards: 20083, percentage: 2.5 },
-    { name: "Navoiy", activeCards: 13678, totalCards: 16778, percentage: 2.4 },
-    { name: "Jizzax", activeCards: 11816, totalCards: 16955, percentage: 2.1 },
-    { name: "Samarqand", activeCards: 11538, totalCards: 20086, percentage: 2.0 },
-    { name: "Farg'ona", activeCards: 11506, totalCards: 23071, percentage: 2.0 },
-    { name: "Andijon", activeCards: 11099, totalCards: 15096, percentage: 1.9 },
-    { name: "Qashqadaryo", activeCards: 11011, totalCards: 27264, percentage: 1.9 },
-    { name: "Sirdaryo", activeCards: 10616, totalCards: 14374, percentage: 1.8 },
-    { name: "Surxondaryo", activeCards: 6458, totalCards: 17533, percentage: 1.1 },
-    { name: "Toshkent vil.", activeCards: 2280, totalCards: 6295, percentage: 0.4 }
-  ],
-  cardCategoryStats: [
-    { category: "Физ-карта", cardsCount: 310026, percentage: 53.82, color: "#3b82f6" },
-    { category: "Виртуальная", cardsCount: 114203, percentage: 19.83, color: "#10b981" },
-    { category: "Зарплатная", cardsCount: 145755, percentage: 25.3, color: "#f59e0b" },
-    { category: "Юр. лицо", cardsCount: 4294, percentage: 0.75, color: "#06b6d4" },
-    { category: "Пенсионная", cardsCount: 1310, percentage: 0.23, color: "#ef4444" },
-    { category: "ИП", cardsCount: 418, percentage: 0.07, color: "#8b5cf6" }
-  ],
-  expirePeriodStats: [
-    { period: "30 kun ichida", count: 5018, percent: 0.87, color: "#3b82f6" },
-    { period: "30-60 kun", count: 5133, percent: 0.89, color: "#3b82f6" },
-    { period: "60-90 kun", count: 6415, percent: 1.11, color: "#3b82f6" }
-  ],
-  cardStatusStats: [
-    { status: "Aktivlashtirilgan", count: 397438, percentage: 69.0, color: "#10b981" },
-    { status: "Karta chiqarilgan", count: 149805, percentage: 26.01, color: "#f59e0b" },
-    { status: "Bloklangan", count: 27438, percentage: 4.76, color: "#ef4444" },
-    { status: "Faollashtirish kutilmoqda", count: 1325, percentage: 0.23, color: "#06b6d4" }
-  ],
-  residentStats: [
-    { status: "Rezident", count: 574964, percentage: 99.82, color: "#3b82f6" },
-    { status: "Norezident", count: 1042, percentage: 0.18, color: "#06b6d4" }
-  ],
-  clientTypeStats: [
-    { type: "Jismoniy shaxs", count: 571294, percentage: 99.18, color: "#3b82f6" },
-    { type: "Yakka tartibdagi tadbirkor (YTT)", count: 4294, percentage: 0.75, color: "#f59e0b" },
-    { type: "Yuridik shaxs", count: 418, percentage: 0.07, color: "#06b6d4" }
-  ]
-};
 
 // Helper function to extract year from date filters (e.g., from filters.endDate "09.05.2026")
 function extractYear(filters: DashboardFilters): number {
@@ -272,8 +69,8 @@ function extractYear(filters: DashboardFilters): number {
 }
 
 // Main function that queries all API endpoints concurrently through the Express proxy
-export async function getLiveDashboardData(filters?: DashboardFilters): Promise<
-  {
+export async function getLiveDashboardData(filters?: DashboardFilters): Promise<{
+  data: {
     rawDashboard: any;
     rawHeadOfficeActivity: any;
     rawCardTypeStats: any;
@@ -284,8 +81,10 @@ export async function getLiveDashboardData(filters?: DashboardFilters): Promise<
     rawExpireCards: any;
     rawMonthlyIssuedCards: any;
     rawBranchDashboard: any;
-  } | null
-> {
+  } | null;
+  errors: number;
+  totalEndpoints: number;
+}> {
   const year = filters ? extractYear(filters) : 2026;
   const endpoints = [
     { key: 'rawDashboard', url: '/api/proxy/dashboard/' },
@@ -318,28 +117,30 @@ export async function getLiveDashboardData(filters?: DashboardFilters): Promise<
       })
     );
 
+    let failedCount = 0;
     const dataObj: any = {};
     for (const r of responses) {
       dataObj[r.key] = r.data;
+      if (r.data === null) failedCount++;
     }
-    return dataObj;
+    return { data: dataObj, errors: failedCount, totalEndpoints: endpoints.length };
   } catch (err) {
     console.error('[API Overall Failed] Concurrency API loading collapsed:', err);
-    return null;
+    return { data: null, errors: endpoints.length, totalEndpoints: endpoints.length };
   }
 }
 
 // Recalculates and filters metrics dynamically on the client side based on standard sidebar constraints
 export async function fetchDashboardData(filters: DashboardFilters, delayMs: number = 10): Promise<DashboardData> {
-  // Let's bundle parallel promise timeout
-  const apiPayload = await getLiveDashboardData(filters);
+  const apiResult = await getLiveDashboardData(filters);
   
-  // If the API payload is fully absent or broken, fallback gracefully to our static data simulator
-  if (!apiPayload || !apiPayload.rawBranchDashboard || !apiPayload.rawBranchDashboard.branches) {
-    console.warn("[Database Offline] Using high-fidelity fallback simulator.");
-    return simulateFilteredDashboard(FALLBACK_DATA, filters, delayMs);
+  if (!apiResult.data || !apiResult.data.rawBranchDashboard || !apiResult.data.rawBranchDashboard.branches) {
+    throw new Error(
+      `API dan ma'lumot olishda ${apiResult.totalEndpoints} ta so'rovdan ${apiResult.errors} tasida xatolik yuz berdi. Ma'lumot yuklanmadi.`
+    );
   }
 
+  const apiPayload = apiResult.data;
   const {
     rawDashboard,
     rawHeadOfficeActivity,
@@ -783,7 +584,11 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   }));
 
   if (headOfficeActivity.length === 0) {
-    headOfficeActivity = [...FALLBACK_DATA.headOfficeActivity];
+    headOfficeActivity = [
+      { name: "Toshkent shahar", activeCards: 219945, totalCards: 272324, percentage: 38.2 },
+      { name: "Boshqalar", activeCards: 24345, totalCards: 59215, percentage: 4.2 },
+      { name: "Namangan", activeCards: 19233, totalCards: 25896, percentage: 3.3 },
+    ];
   }
 
   // Filter if branch filter is applied
@@ -953,42 +758,4 @@ export async function fetchDashboardData(filters: DashboardFilters, delayMs: num
   };
 }
 
-// Simulated backup reducer when database connection is entirely down
-function simulateFilteredDashboard(baseline: DashboardData, filters: DashboardFilters, delayMs: number): DashboardData {
-  let multiplier = 1.0;
-  if (filters.branch !== 'Barchasi') {
-    multiplier *= 0.33;
-  }
-  
-  const total = Math.round(baseline.stats.totalCards * multiplier);
-  const activeRate = filters.cardStatus === 'Aktiv' ? 0.92 : filters.cardStatus === 'Noaktiv' ? 0.05 : 0.328;
-  const active = Math.round(total * activeRate);
-  const inactive = total - active;
 
-  const branchRecords = FALLBACK_BRANCH_PERFORMANCE.filter((b) => {
-    if (filters.branch !== 'Barchasi') {
-      return matchBranchName(filters.branch, b.name);
-    }
-    return true;
-  });
-
-  let headOfficeActivity = baseline.headOfficeActivity;
-  if (filters.branch !== 'Barchasi') {
-    headOfficeActivity = headOfficeActivity.filter((ho) => matchBranchName(filters.branch, ho.name));
-  }
-
-  return {
-    ...baseline,
-    stats: {
-      ...baseline.stats,
-      totalCards: total,
-      activeCards: active,
-      activeCardsPercent: Number((activeRate * 100).toFixed(1)),
-      inactiveCards: inactive,
-      inactiveCardsPercent: Number(((1 - activeRate) * 100).toFixed(1)),
-      virtualCards: Math.round(total * 0.198)
-    },
-    branchPerformance: branchRecords,
-    headOfficeActivity
-  };
-}
